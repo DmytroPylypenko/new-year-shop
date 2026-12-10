@@ -1,0 +1,54 @@
+<div class="row bg-white p-4 rounded shadow-sm mb-4">
+  <div class="col-md-5">
+    <img src="<%= @product.image_url %>" class="img-fluid rounded">
+  </div>
+  <div class="col-md-7">
+    <span class="badge bg-danger mb-2"><%= @product.category.name %></span>
+    <h2><%= @product.title %></h2>
+    <p class="text-warning fs-5">★ <%= @product.average_rating %> / 5 (<%= @reviews.count %> відгуків)</p>
+    <h3 class="text-danger fw-bold my-3"><%= @product.price %> грн</h3>
+    <p><%= @product.description %></p>
+    <p class="text-muted">В наявності: <%= @product.stock %> шт.</p>
+
+    <div class="d-flex gap-2 mt-4">
+      <%= button_to "🛒 Додати в корзину", add_to_cart_path(@product), method: :post, class: "btn btn-success btn-lg" %>
+      <% if admin_user? %>
+        <%= link_to "Редагувати", edit_product_path(@product), class: "btn btn-warning" %>
+        <%= button_to "Видалити", @product, method: :delete, data: { turbo_confirm: "Видалити товар?" }, class: "btn btn-danger" %>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="bg-white p-4 rounded shadow-sm">
+  <h4>Відгуки покупців</h4>
+  <% if logged_in? %>
+    <%= form_with model: [@product, @review], class: "mb-4" do |f| %>
+      <div class="row g-2">
+        <div class="col-md-2">
+          <%= f.select :rating, [["5 ★", 5], ["4 ★", 4], ["3 ★", 3], ["2 ★", 2], ["1 ★", 1]], {}, class: "form-select" %>
+        </div>
+        <div class="col-md-8">
+          <%= f.text_field :content, placeholder: "Напишіть ваш відгук про товар...", class: "form-control", required: true %>
+        </div>
+        <div class="col-md-2">
+          <%= f.submit "Надіслати", class: "btn btn-danger w-100" %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-muted"><%= link_to "Увійдіть", login_path %>, щоб залишити відгук.</p>
+  <% end %>
+
+  <% @reviews.each do |review| %>
+    <div class="border-bottom py-2 d-flex justify-content-between">
+      <div>
+        <strong><%= review.user.name %></strong> <span class="text-warning"><%= "★" * review.rating %></span>
+        <p class="mb-0"><%= review.content %></p>
+      </div>
+      <% if review.user == current_user || admin_user? %>
+        <%= button_to "×", product_review_path(@product, review), method: :delete, class: "btn btn-sm btn-outline-danger" %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

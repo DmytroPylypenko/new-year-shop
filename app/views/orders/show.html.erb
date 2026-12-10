@@ -1,0 +1,15 @@
+<div class="card p-4 shadow-sm">
+  <h3>Замовлення #<%= @order.id %> <span class="badge bg-success"><%= @order.status %></span></h3>
+  <p><strong>Доставка:</strong> <%= @order.delivery_method %> — <%= @order.address %></p>
+  <p><strong>Оплата:</strong> <%= @order.payment_method %></p>
+  <hr>
+  <ul class="list-group mb-3">
+    <% @order.order_items.each do |item| %>
+      <li class="list-group-item d-flex justify-content-between">
+        <span><%= item.product.title %> × <%= item.quantity %></span>
+        <strong><%= item.price * item.quantity %> грн</strong>
+      </li>
+    <% end %>
+  </ul>
+  <h4 class="text-end">Разом: <span class="text-danger"><%= @order.total_price %> грн</span></h4>
+</div>

@@ -1,0 +1,17 @@
+<h3>Мої замовлення</h3>
+<table class="table bg-white shadow-sm">
+  <thead><tr><th>№</th><th>Дата</th><th>Доставка</th><th>Оплата</th><th>Статус</th><th>Сума</th><th></th></tr></thead>
+  <tbody>
+    <% @orders.each do |order| %>
+      <tr>
+        <td>#<%= order.id %></td>
+        <td><%= order.created_at.strftime("%d.%m.%Y %H:%M") %></td>
+        <td><%= order.delivery_method %> (<%= order.address %>)</td>
+        <td><%= order.payment_method %></td>
+        <td><span class="badge bg-success"><%= order.status %></span></td>
+        <td class="fw-bold"><%= order.total_price %> грн</td>
+        <td><%= link_to "Чек", order, class: "btn btn-sm btn-outline-primary" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

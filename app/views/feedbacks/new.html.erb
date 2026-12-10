@@ -1,0 +1,13 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4 shadow-sm">
+      <h3>Зворотний зв'язок</h3>
+      <%= form_with model: @feedback do |f| %>
+        <div class="mb-3"><%= f.label :name, "Ваше ім'я", class: "form-label" %><%= f.text_field :name, class: "form-control", required: true %></div>
+        <div class="mb-3"><%= f.label :email, "Ваш Email", class: "form-label" %><%= f.email_field :email, class: "form-control", required: true %></div>
+        <div class="mb-3"><%= f.label :message, "Повідомлення", class: "form-label" %><%= f.text_area :message, rows: 4, class: "form-control", required: true %></div>
+        <%= f.submit "Надіслати звернення", class: "btn btn-danger w-100" %>
+      <% end %>
+    </div>
+  </div>
+</div>

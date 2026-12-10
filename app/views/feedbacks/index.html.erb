@@ -1,0 +1,7 @@
+<h3>Звернення користувачів</h3>
+<% @feedbacks.each do |fb| %>
+  <div class="card p-3 mb-2 shadow-sm">
+    <strong><%= fb.name %></strong> (<%= fb.email %>) — <small class="text-muted"><%= fb.created_at.strftime("%d.%m.%Y %H:%M") %></small>
+    <p class="mb-0 mt-1"><%= fb.message %></p>
+  </div>
+<% end %>
